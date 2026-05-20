@@ -1,0 +1,269 @@
+@use "sass:color";
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.un-dropdown {
+  $font-body: "Unimed Sans", sans-serif;
+  $font-display: "Unimed Sans", sans-serif;
+
+  $green: #005c39;
+  $green-light: #e6f2ed;
+  $green-mid: #b3d4c7;
+  $text: #26282b;
+  $text-muted: #6b7280;
+  $border: #d1d5db;
+  $bg: #ffffff;
+  $bg-hover: #f4f9f7;
+
+  $radius: 8px;
+  $shadow-open: 0 8px 24px rgba(0, 0, 0, 0.1);
+  $duration: 160ms;
+  $ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  position: relative;
+  display: inline-block;
+
+  &__trigger {
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem 0.6rem 1rem;
+    border-radius: $radius;
+    font-family: $font-body;
+    font-size: 0.88rem;
+    transition: background $duration $ease;
+    user-select: none;
+
+    color: var(--Colors-Neutral-Dark-Dark-D2, #26282b);
+    text-align: center;
+
+    /* 14/Semibold */
+    font-family: "Unimed Sans";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 150%; /* 21px */
+
+    &:hover {
+      background: $bg-hover;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid $green;
+      outline-offset: 2px;
+      border-radius: $radius;
+    }
+
+    &[aria-expanded="true"] {
+      background: $bg-hover;
+
+      .un-dropdown__arrow {
+        transform: rotate(180deg);
+        color: $green;
+      }
+    }
+    .un-dropdown__arrow {
+      color: #26282b;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  &__trigger-text {
+    flex: 1;
+    text-align: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: $text;
+
+    &--placeholder {
+      color: $text-muted;
+    }
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    color: $text-muted;
+    transition:
+      transform $duration $ease,
+      color $duration $ease;
+    pointer-events: none;
+  }
+
+  &__listbox {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: $bg;
+    border: 1.5px solid $green;
+    border-radius: $radius;
+    box-shadow: $shadow-open;
+    overflow: hidden;
+    list-style: none;
+    margin: 0;
+    padding: 0.3rem 0;
+    animation: un-listbox-enter $duration $ease forwards;
+
+    &[data-bottom="true"] {
+      top: var(--distante-bottom);
+
+      animation: un-listbox-enter $duration $ease forwards;
+      @keyframes un-listbox-enter {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    @keyframes un-listbox-enter {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  &__search-wrapper {
+    padding: 0.4rem 0.5rem 0.3rem;
+    border-bottom: 1px solid $border;
+  }
+
+  &__search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.4rem 0.65rem;
+    border: 1.5px solid $border;
+    border-radius: $radius;
+    font-family: $font-body;
+    font-size: 0.8rem;
+    background: $bg;
+    color: $text;
+    transition: border-color $duration $ease;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      outline: 2.5px solid $green;
+      outline-offset: 1px;
+      border-color: $green;
+    }
+  }
+
+  &__group-label {
+    padding: 0.55rem 1rem 0.2rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $green;
+    font-weight: 500;
+  }
+
+  &__divider {
+    height: 1px;
+    background: $border;
+    margin: 0.3rem 0;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1rem;
+    font-family: $font-body;
+    font-size: 0.86rem;
+    color: $text;
+    cursor: pointer;
+    transition: background $duration $ease;
+
+    &:focus {
+      outline: none;
+    }
+
+    &[aria-selected="true"],
+    &--focused {
+      background: $green-light;
+      color: $text;
+    }
+
+    &[aria-checked="true"] {
+      color: $green;
+      font-weight: 500;
+
+      .un-dropdown__option-check {
+        opacity: 1;
+      }
+    }
+
+    &--disabled {
+      color: $text-muted;
+      cursor: not-allowed;
+      opacity: 0.5;
+
+      &:hover,
+      &--focused {
+        background: none;
+      }
+    }
+
+    &-icon {
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    &-label {
+      flex: 1;
+    }
+
+    &-check {
+      flex-shrink: 0;
+      opacity: 0;
+      color: $green;
+      transition: opacity $duration $ease;
+    }
+  }
+
+  &__empty {
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: $text-muted;
+    font-style: italic;
+  }
+}

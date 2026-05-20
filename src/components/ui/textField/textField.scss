@@ -1,0 +1,163 @@
+.un-textfield {
+  display: flex;
+  flex-direction: column;
+
+  .un-label-textfield {
+    margin-bottom: 0.25rem;
+    width: max-content;
+    cursor: pointer;
+    color: var(--dark-dark, #282828);
+    font-family: "Unimed Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+
+    .required {
+      color: var(--secondary-secondary, #4d4d4d);
+      font-family: "Unimed Sans";
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 20px;
+    }
+  }
+
+  .container-input-textfield {
+    display: flex;
+    height: 48px;
+    padding: 12px;
+    align-items: center;
+    gap: 4px;
+    align-self: stretch;
+    border-radius: 8px;
+    border: 1px solid #6c6c6c;
+    background: var(--light-white, #fff);
+    color: #6c6c6c;
+
+    .material-symbols-outlined {
+      cursor: default;
+      user-select: none;
+    }
+
+    &:has(input:focus) {
+      border-radius: 8px;
+      border: 1px solid #007a4a;
+      background: var(--light-white, #fff);
+      box-shadow: 0 0 0 1px #007a4a;
+      outline: 2px solid #005c39;
+      outline-offset: 2px;
+    }
+
+    &:hover {
+      border-radius: 8px;
+      border: 1px solid #007a4a;
+      background: var(--light-white, #fff);
+      box-shadow: 0 0 0 1px #007a4a;
+    }
+
+    &:has(input:disabled) {
+      background-color: #dbdde066;
+      border: 1px solid #6c6c6c;
+      cursor: not-allowed;
+    }
+
+    .un-textfield-input {
+      border: none !important;
+      outline: none;
+      color: #151515;
+
+      &::placeholder {
+        color: #6c6c6c;
+        font-family: "Unimed Sans";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px; /* 150% */
+      }
+    }
+
+    &[data-error="true"] {
+      border-radius: 8px;
+      border: 1px solid #d62828;
+      background: var(--light-white, #fff);
+      box-shadow: 0 0 0 1px #d62828;
+
+      &:has(input:focus) {
+        border-radius: 8px;
+        border: 1px solid #d62828;
+        background: var(--light-white, #fff);
+        box-shadow: 0 0 0 1px #d62828;
+        outline: 2px solid #da1414;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  .un-textfield-error {
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #d62828;
+    .material-symbols-outlined {
+      color: #c31212;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 18px;
+    }
+    .error-text {
+      color: #c31212;
+      font-family: "Unimed Sans";
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 18px; /* 128.571% */
+    }
+  }
+
+  .un-textfield-helptext {
+    margin-top: 0.25rem;
+    color: var(--Colors-Liferay-Neutral-Dark-Dark, #393939);
+    font-family: "Unimed Sans";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18px;
+    width: max-content;
+  }
+
+  &:has(input:disabled) {
+    * {
+      cursor: not-allowed !important;
+    }
+    opacity: 0.6;
+
+    user-select: none;
+
+    .container-input-textfield {
+      border: 1px solid #6c6c6c;
+      &:hover {
+        border-radius: 8px;
+        background: #dbdde066;
+        box-shadow: none;
+      }
+    }
+  }
+
+  .spinner-loading {
+    color: #005c39;
+
+    @keyframes spinner {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    animation: spinner 1s linear infinite;
+  }
+}

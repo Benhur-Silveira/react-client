@@ -1,0 +1,296 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.dp-root {
+  font-family: "Unimed Sans", sans-serif;
+  position: relative;
+  display: inline-block;
+}
+
+.dp-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #808080;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.dp-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1.5px solid #dedede;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.dp-input-wrap:hover {
+  border-color: #c4c4c4;
+}
+
+.dp-input-wrap.open {
+  border-color: #99d6bf;
+  box-shadow: 0 0 0 3px rgba(226, 244, 237, 0.65);
+}
+
+.dp-input-text {
+  flex: 1;
+  font-family: "Unimed Sans", sans-serif;
+  font-size: 14px;
+  color: #303030;
+}
+
+.dp-input-text.placeholder {
+  color: #808080;
+}
+
+.dp-icon {
+  display: flex;
+  align-items: center;
+  color: #808080;
+}
+
+.dp-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 1000;
+  min-width: 320px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  animation: dp-fade-in 0.18s ease;
+
+  &[data-bottom="true"] {
+    top: var(--distante-bottom);
+  }
+}
+
+@keyframes dp-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dp-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.dp-select-group {
+  display: flex;
+  gap: 8px;
+}
+
+.dp-select-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 100px;
+  padding: 6px 10px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #303030;
+  cursor: pointer;
+}
+
+.dp-select-button:hover {
+  border-color: #c4c4c4;
+}
+
+.dp-select-button select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dp-select-label {
+  font-family: "Unimed Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #303030;
+  white-space: nowrap;
+}
+
+.dp-select-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #4d4d4d;
+  font-size: 16px;
+}
+
+.dp-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dp-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #808080;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dp-arrow:hover {
+  color: #303030;
+  border-color: #c4c4c4;
+  background: #f3f4f5;
+}
+
+.dp-today-btn {
+  min-width: 66px;
+  padding: 8px 10px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #4d4d4d;
+  font-family: "Unimed Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dp-today-btn:hover {
+  color: #303030;
+  border-color: #c4c4c4;
+  background: #f7f8f9;
+}
+
+.dp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dp-weekday {
+  padding-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #808080;
+  text-align: center;
+}
+
+.dp-day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-height: 34px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #303030;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.13s, color 0.13s, border-color 0.13s;
+}
+
+.dp-day.other-month {
+  color: #dedede;
+  font-weight: 600;
+}
+
+.dp-day.other-month:hover {
+  background: #f7f7f7;
+}
+
+.dp-day.today:not(.selected) {
+  border: 1px solid #e2f4ed;
+}
+
+.dp-day:hover:not(.selected):not(.other-month) {
+  background: #e2f4ed;
+  color: #00663d;
+}
+
+.dp-day.selected {
+  background: #e2f4ed;
+  color: #00663d;
+}
+
+.dp-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #dedede;
+}
+
+.dp-btn {
+  font-family: "Unimed Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dp-btn.secondary {
+  background: #f7f7f9;
+  color: #808080;
+  border: 1px solid #dedede;
+}
+
+.dp-btn.secondary:hover {
+  color: #303030;
+  border-color: #c4c4c4;
+  background: #ffffff;
+}
+
+.dp-btn.primary {
+  background: #00663d;
+  color: #ffffff;
+}
+
+.dp-btn.primary:hover:not(:disabled) {
+  background: #004f2e;
+}
+
+.dp-btn.primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

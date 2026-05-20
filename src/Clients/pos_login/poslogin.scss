@@ -1,0 +1,27 @@
+.tag-filtro {
+  display: flex;
+  height: 28px;
+  padding: 4px 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+
+  border-radius: 4px;
+  border: 1px solid var(--secondary-secondary-l-3, #dedede);
+  background: var(--light-white, #fff);
+  p {
+    overflow: hidden;
+    color: var(--secondary-secondary, #4d4d4d);
+    text-overflow: ellipsis;
+    font-family: "Unimed Sans";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 100%; /* 14px */
+  }
+
+  .material-symbols-outlined {
+    font-size: 16px;
+    color: #6b6c7e;
+  }
+}

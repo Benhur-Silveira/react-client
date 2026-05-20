@@ -1,0 +1,144 @@
+/**
+ * Estilos para o componente de Botão da Unimed.
+ * 
+ * Variantes disponíveis:
+ * - Primary (padrão): Fundo verde, texto branco.
+ * - Secondary: Borda verde, fundo branco, texto verde.
+ * - Tertiary: Sem borda nem fundo, apenas texto verde.
+ * 
+ * Tamanhos:
+ * - Medium (padrão): Altura de 48px.
+ * - Large: Altura de 56px.
+ * - Small: Altura de 40px.
+ */
+.un-btn {
+  display: inline-flex;
+  height: 48px;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  grid-row: 3 / span 1;
+  grid-column: 3 / span 1;
+  justify-self: stretch;
+  border-radius: 8px;
+  background: #005c39;
+  border: none;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+
+  //typography
+  color: #fff;
+  text-align: center;
+  font-family: "Unimed Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+
+  //end typography
+
+  &:hover {
+    background: #007a4a;
+  }
+
+  &:focus,
+  &:focus-visible,
+  :focus-within {
+    outline: 3px solid #005c39;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    background: #6f6f6f;
+    cursor: not-allowed;
+  }
+
+  &[data-variant="secondary"] {
+    border-radius: var(--Radius-radius-2, 8px);
+    border: var(--Border-border-hairline, 1px) solid
+      var(--Colors-Liferay-Brand-Primary-Primary-D1, #005c39);
+    background: #fff;
+
+    //typography
+    color: var(--Colors-Liferay-Brand-Primary-Primary-D1, #005c39);
+    text-align: center;
+    font-family: "Unimed Sans";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    //end typography
+
+    &:hover {
+      background: #e2f3ec;
+    }
+
+    &:disabled {
+      border: var(--Border-border-hairline, 1px) solid
+        var(--Colors-Liferay-Neutral-Dark-Dark-L2, #6f6f6f);
+      background: #fff;
+      color: #6f6f6f !important;
+    }
+  }
+
+  &[data-variant="tertiary"] {
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0);
+    border: none;
+
+    //typography
+    color: #005c39;
+    text-align: center;
+    font-family: "Unimed Sans";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; /* 133.333% */
+    //end typography
+
+    &:hover {
+      color: #007a4a;
+    }
+
+    &:disabled {
+      color: #6f6f6f !important;
+    }
+  }
+
+  &[data-variant="danger"] {
+    color: #fff;
+    background-color: #ca1616;
+    border-color: #ca1616;
+
+    &:hover {
+      background-color: #a51212;
+      border-color: #a51212;
+    }
+  }
+
+  &[data-size="large"] {
+    height: 56px;
+    padding: 8px 16px;
+    font-size: 20px;
+  }
+
+  &[data-size="small"] {
+    height: 40px;
+    padding: 8px;
+    font-size: 16px;
+  }
+
+  .spinner-loading {
+    @keyframes spinner {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    animation: spinner 1s linear infinite;
+  }
+}

@@ -1,0 +1,96 @@
+// Unimed Sans Serif
+// Regular
+@font-face {
+  font-family: "Unimed Sans";
+  src:
+    url("./assets/fonts/unimedsans-regular-webfont.woff2") format("woff2"),
+    url("./assets/fonts/unimedsans-regular-webfont.woff") format("woff"),
+    url("./assets/fonts/unimedsans-regular-webfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Unimed Sans";
+  src:
+    url("./assets/fonts/unimedsans-bold-webfont.woff2") format("woff2"),
+    url("./assets/fonts/unimedsans-bold-webfont.woff") format("woff"),
+    url("./assets/fonts/unimedsans-bold-webfont.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+// Unimed Sans Serif
+// Italic
+@font-face {
+  font-family: "Unimed Sans";
+  src:
+    url("./assets/fonts/unimedsans-regularitalic-webfont.woff2") format("woff2"),
+    url("./assets/fonts/unimedsans-regularitalic-webfont.woff") format("woff"),
+    url("./assets/fonts/unimedsans-regularitalic-webfont.ttf")
+      format("truetype");
+  font-display: swap;
+  font-style: italic;
+}
+
+// Unimed Sans Serif
+// Bold Italic
+@font-face {
+  font-family: "Unimed Sans";
+  src:
+    url("./assets/fonts/unimedsans-bolditalic-webfont.woff2") format("woff2"),
+    url("./assets/fonts/unimedsans-bolditalic.woff") format("woff"),
+    url("./assets/fonts/unimedsans-bolditalic.ttf") format("truetype");
+  font-display: swap;
+  font-weight: bold;
+  font-style: italic;
+}
+
+// Unimed Sans Serif
+// Semi Bold Italic
+@font-face {
+  font-family: "Unimed Sans";
+  src:
+    url("./assets/fonts/unimedsans-semibolditalic.woff2") format("woff2"),
+    url("./assets/fonts/unimedsans-semibolditalic.woff") format("woff"),
+    url("./assets/fonts/unimedsans-semibolditalic.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 600;
+  font-style: italic;
+}
+
+// Unimed Slab
+// Bold
+@font-face {
+  font-family: "Unimed Slab";
+  src:
+    url("./assets/fonts/unimedslab-bold-webfont.woff2") format("woff2"),
+    url("./assets/fonts/unimedslab-bold-webfont.woff") format("woff"),
+    url("./assets/fonts/unimedslab-bold-webfont.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+// Unimed Sans Serif
+// Semi Bold
+@font-face {
+  font-family: "Unimed Sans";
+  src:
+    url("./assets/fonts/unimedsans-semibold.woff2") format("woff2"),
+    url("./assets/fonts/unimedsans-semibold.woff") format("woff"),
+    url("./assets/fonts/unimedsans-semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+// Unimed Slab
+// Regular
+@font-face {
+  font-family: "Unimed Slab";
+  src:
+    url("./assets/fonts/unimedslab-regular-webfont.woff2") format("woff2"),
+    url("./assets/fonts/unimedslab-regular-webfont.woff") format("woff"),
+    url("./assets/fonts/unimedslab-regular-webfont.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+}

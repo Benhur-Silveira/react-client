@@ -1,0 +1,99 @@
+.card-contrato {
+  display: flex;
+  padding: 20px !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  align-self: stretch;
+  border-radius: 8px;
+  border: 1px solid #ddd !important;
+  position: relative;
+  text-align: left;
+
+  .info-situacao {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    display: flex;
+    gap: 8px;
+    .tag-situacao {
+      pointer-events: none;
+      display: flex;
+      padding: 4px 8px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      color: var(--light-white, #fff);
+      text-align: center;
+
+      border-radius: 4px;
+      background: var(--Colors-Brand-Primary-Primary-D1, #00633d);
+
+      /* 12/Semibold */
+      font-family: "Unimed Sans";
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 150%; /* 18px */
+    }
+    .favorite-tag {
+      pointer-events: none;
+      display: flex;
+      padding: 4px;
+      border-radius: 4px;
+      background: #f3f3f3;
+      border: 1px solid #d9d9d9;
+      &[data-active="true"] {
+        svg > path {
+          fill: #00633d;
+        }
+      }
+    }
+  }
+
+  .info-label {
+    color: #4d4d4d;
+    font-family: "Unimed Sans";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .info-value {
+    color: #282828;
+    font-family: "Unimed Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  &:focus {
+    border-color: #007a4a !important;
+  }
+
+  &:hover {
+    border-color: #007a4a !important;
+  }
+
+  // ── Estado selecionado ────────────────────────────────────────
+  &--selected,
+  &--selected:hover,
+  &--selected:focus {
+    border-color: #00985c !important;
+    background-color: #f0faf5;
+  }
+
+  &--selected::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: #00985c;
+    border-radius: 8px 0 0 8px;
+  }
+}

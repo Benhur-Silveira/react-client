@@ -1,0 +1,209 @@
+$dark_green: #00633d;
+$green: #007a4a;
+$neutral_dark: #26282b;
+$neutral_light: #3f4246;
+$neutral: #4d4d4d;
+$dark: #282828;
+
+$cursor_not_allowed: url('data:image/svg+xml;utf8,\
+<svg width="24" height="36" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">\
+<g filter="url(%23filter0_d)">\
+<path d="M11.8 13.8C6.55334 13.8 2.30005 18.0533 2.30005 23.3C2.30005 28.5468 6.55334 32.8 11.8 32.8C17.0468 32.8 21.3 28.5468 21.3 23.3C21.2945 18.0556 17.0445 13.8056 11.8 13.8ZM8.41005 17.8C9.42423 17.1561 10.5987 16.8096 11.8 16.8C15.3876 16.8056 18.2945 19.7125 18.3 23.3C18.2905 24.5014 17.944 25.6759 17.3 26.69L8.41005 17.8ZM11.8 29.8C8.21248 29.7945 5.30556 26.8876 5.30005 23.3C5.30401 22.0885 5.6507 20.9029 6.30005 19.88L15.24 28.82C14.2172 29.4694 13.0316 29.8161 11.82 29.82L11.8 29.8Z" fill="white"/>\
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2.80005 23.3C2.80005 28.27 6.83005 32.3 11.8 32.3C16.77 32.3 20.8 28.27 20.8 23.3C20.8 18.329 16.77 14.3 11.8 14.3C6.83005 14.3 2.80005 18.329 2.80005 23.3ZM7.62605 17.69C8.79305 16.821 10.234 16.3 11.8 16.3C15.666 16.3 18.8 19.434 18.8 23.3C18.8 24.867 18.28 26.308 17.41 27.474L7.62605 17.69ZM4.80005 23.3C4.80005 21.722 5.32905 20.271 6.20905 19.101L15.999 28.891C14.828 29.772 13.377 30.3 11.8 30.3C7.93405 30.3 4.80005 27.166 4.80005 23.3Z" fill="url(%23paint0_linear)"/>\
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.80005 16.8V0.800049L13.4 12.4082H6.35358L6.20246 12.5321L1.80005 16.8Z" fill="white"/>\
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2.80005 3.1001V14.3001L5.76905 11.431L5.92905 11.2919L10.965 11.3001L2.80005 3.1001Z" fill="black"/>\
+</g>\
+<defs>\
+<filter id="filter0_d" x="0" y="0" width="23.1" height="35.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">\
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>\
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>\
+<feOffset dy="1"/>\
+<feGaussianBlur stdDeviation="0.9"/>\
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.65 0"/>\
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>\
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>\
+</filter>\
+<linearGradient id="paint0_linear" x1="11.8" y1="14.3" x2="11.8" y2="32.3" gradientUnits="userSpaceOnUse">\
+<stop stop-color="%23F1F1F1"/>\
+<stop offset="1" stop-color="%23D6D6D6"/>\
+</linearGradient>\
+</defs>\
+</svg>')
+  2 2;
+
+.text-dark-green {
+  color: $dark_green !important;
+}
+
+.text-dark {
+  color: $dark !important;
+}
+
+.font-sans {
+  font-family: "Unimed Sans" !important;
+}
+
+.text-green {
+  color: $green !important;
+}
+
+.text-neutral {
+  color: $neutral !important;
+}
+.text-neutral-dark {
+  color: $neutral_dark !important;
+}
+
+.text-neutral-light {
+  color: $neutral_light !important;
+}
+
+.line-height-normal {
+  line-height: normal !important;
+}
+
+.line-height-100 {
+  line-height: 100% !important;
+}
+.line-height-125 {
+  line-height: 125% !important;
+}
+
+.line-height-150 {
+  line-height: 150% !important;
+}
+
+@for $i from 1 through 52 {
+  .c-f-size-#{$i} {
+    font-size: #{$i}px !important;
+  }
+
+  .c-line-height-#{$i} {
+    line-height: #{$i}px !important;
+  }
+}
+
+@for $i from 1 through 12 {
+  .gap-#{$i} {
+    gap: #{$i * 4px} !important;
+  }
+
+  .f-size-#{$i} {
+    font-size: #{$i * 4px} !important;
+  }
+}
+
+@for $i from 1 through 12 {
+  .c-p-#{$i} {
+    padding: #{$i * 4px};
+  }
+
+  .c-px-#{$i} {
+    padding-left: #{$i * 4px} !important;
+    padding-right: #{$i * 4px} !important;
+  }
+
+  .c-py-#{$i} {
+    padding-top: #{$i * 4px} !important;
+    padding-bottom: #{$i * 4px} !important;
+  }
+
+  .c-mx-#{$i} {
+    margin-left: #{$i * 4px} !important;
+    margin-right: #{$i * 4px} !important;
+  }
+
+  .c-my-#{$i} {
+    margin-top: #{$i * 4px} !important;
+    margin-bottom: #{$i * 4px} !important;
+  }
+
+  .c-pt-#{$i} {
+    padding-top: #{$i * 4px} !important;
+  }
+
+  .c-pb-#{$i} {
+    padding-bottom: #{$i * 4px} !important;
+  }
+
+  .c-pl-#{$i} {
+    padding-left: #{$i * 4px} !important;
+  }
+
+  .c-pr-#{$i} {
+    padding-right: #{$i * 4px} !important;
+  }
+
+  .c-mt-#{$i} {
+    margin-top: #{$i * 4px} !important;
+  }
+
+  .c-mb-#{$i} {
+    margin-bottom: #{$i * 4px} !important;
+  }
+
+  .c-ml-#{$i} {
+    margin-left: #{$i * 4px} !important;
+  }
+
+  .c-mr-#{$i} {
+    margin-right: #{$i * 4px} !important;
+  }
+}
+
+@for $i from 1 through 10 {
+  .b-radius-#{$i} {
+    border-radius: #{$i}px !important;
+  }
+}
+
+.btn-unstyled {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* Opcional: indicar visualmente que é clicável */
+.btn-unstyled:hover {
+  opacity: 0.8;
+}
+
+.btn-unstyled:focus-visible {
+  outline: 2px solid #00985c;
+  outline-offset: 2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* elementos disabled */
+:disabled,
+[disabled],
+[aria-disabled="true"] {
+  cursor: $cursor_not_allowed, not-allowed !important;
+}
+
+/* qualquer elemento com cursor not-allowed */
+[style*="not-allowed"],
+.not-allowed {
+  cursor: $cursor_not_allowed, not-allowed !important;
+}
+
+.w-content {
+  width: max-content !important;
+}
+
+.max-w-content {
+  max-width: max-content !important;
+}
+
+@for $i from 1 through 9 {
+  .fw-#{$i}00 {
+    font-weight: #{$i * 100} !important;
+  }
+}

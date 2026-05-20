@@ -1,0 +1,35 @@
+$dark_green: #00633d;
+$green: #007a4a;
+
+.text-dark-green {
+  color: $dark_green !important;
+}
+
+.text-green {
+  color: $green !important;
+}
+
+.spinner-loading {
+  &.small {
+    font-size: 24px;
+  }
+
+  &.medium {
+    font-size: 40px;
+  }
+
+  &.large {
+    font-size: 60px;
+  }
+
+  @keyframes spinner {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  animation: spinner 1s linear infinite;
+}

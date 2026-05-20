@@ -1,0 +1,317 @@
+@use "sass:color";
+
+// ── Un Drawer ─────────────────────────────────────────────────────────────────
+
+$font-sans: "Unimed Slab", system-ui, sans-serif;
+$font-display: "DM Serif Display", Georgia, serif;
+
+$green: #005c39;
+$green-hover: color.adjust(#005c39, $lightness: -6%);
+$green-light: #e6f2ed;
+$text: #282828;
+$text-muted: #6b7280;
+$border: #d1d5db;
+$bg: #ffffff;
+$bg-surface: #f9fafb;
+$danger: #dc2626;
+
+$radius: 8px;
+$duration-in: 260ms;
+$duration-out: 200ms;
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+
+// ── Focus ring ────────────────────────────────────────────────────────────────
+%focus-ring {
+  &:focus-visible {
+    outline: 2.5px solid $green;
+    outline-offset: 2px;
+    border-radius: $radius;
+  }
+}
+
+// ── Overlay ───────────────────────────────────────────────────────────────────
+.un-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+
+  &[data-state="open"] {
+    animation: un-overlay-in $duration-in ease forwards;
+  }
+  &[data-state="closing"] {
+    animation: un-overlay-out $duration-out ease forwards;
+  }
+
+  @keyframes un-overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes un-overlay-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+// ── Drawer panel ──────────────────────────────────────────────────────────────
+.un-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 201;
+  width: min(720px, 96vw);
+  background: $bg;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 40px rgba(0, 0, 0, 0.12);
+
+  &[data-state="open"] {
+    animation: un-drawer-in $duration-in $ease-out forwards;
+  }
+  &[data-state="closing"] {
+    animation: un-drawer-out $duration-out $ease-in forwards;
+  }
+
+  @keyframes un-drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes un-drawer-out {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  // ── Header ──────────────────────────────────────────────────────────────────
+  &__header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 48px;
+  }
+
+  &__title-group {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+  }
+
+  &__title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: normal;
+    font-family: $font-sans;
+    color: $text;
+    margin: 0;
+  }
+
+  &__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    @extend %focus-ring;
+  }
+
+  // ── Body ────────────────────────────────────────────────────────────────────
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 48px;
+    font-family: $font-sans;
+    font-size: 0.875rem;
+    color: $text;
+    line-height: 1.6;
+
+    scrollbar-width: thin;
+    scrollbar-color: $border transparent;
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: $border;
+      border-radius: 999px;
+    }
+  }
+
+  // ── Footer ──────────────────────────────────────────────────────────────────
+  &__footer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 1rem 3rem;
+  }
+
+  &__footer-start {
+    display: flex;
+    gap: 0.65rem;
+    margin-right: auto; // pushes end group to the right
+  }
+
+  &__footer-end {
+    display: flex;
+    gap: 0.65rem;
+    margin-left: auto;
+  }
+
+  // ── Button ──────────────────────────────────────────────────────────────────
+  &__btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: $radius;
+    font-family: $font-sans;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease,
+      opacity 150ms ease;
+
+    @extend %focus-ring;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    // ── Sizes ──
+    &--sm {
+      font-size: 0.78rem;
+      padding: 0.4rem 0.85rem;
+    }
+    &--md {
+      font-size: 0.85rem;
+      padding: 0.6rem 1.1rem;
+    }
+    &--lg {
+      font-size: 0.9rem;
+      padding: 0.7rem 1.4rem;
+    }
+
+    // Full width
+    &--full {
+      flex: 1;
+      width: 100%;
+    }
+
+    // ── Variants ──
+
+    // Primary — green solid
+    &--primary {
+      background: $green;
+      border: 1.5px solid $green;
+      color: #fff;
+      &:hover {
+        background: $green-hover;
+        border-color: $green-hover;
+      }
+    }
+
+    // Secondary — dark solid (as in the screenshot "Aplicar filtros" dark)
+    &--secondary {
+      background: $text;
+      border: 1.5px solid $text;
+      color: #fff;
+      &:hover {
+        background: color.adjust($text, $lightness: 8%);
+        border-color: color.adjust($text, $lightness: 8%);
+      }
+    }
+
+    // Cancel / outline
+    &--cancel {
+      background: $bg;
+      border: 1.5px solid $border;
+      color: $text;
+      &:hover {
+        border-color: $text;
+      }
+    }
+
+    // Ghost — no border, no background
+    &--ghost {
+      background: none;
+      border: 1.5px solid transparent;
+      color: $text-muted;
+      &:hover {
+        background: $bg-surface;
+        color: $text;
+      }
+    }
+
+    // Danger
+    &--danger {
+      background: $danger;
+      border: 1.5px solid $danger;
+      color: #fff;
+      &:hover {
+        background: color.adjust($danger, $lightness: -8%);
+        border-color: color.adjust($danger, $lightness: -8%);
+      }
+    }
+
+    // Danger outline
+    &--danger-outline {
+      background: $bg;
+      border: 1.5px solid $danger;
+      color: $danger;
+      &:hover {
+        background: color.adjust($danger, $lightness: 44%);
+      }
+    }
+
+    &-icon {
+      display: flex;
+      align-items: center;
+    }
+  }
+}

@@ -1,0 +1,100 @@
+.un-link {
+  text-decoration: none;
+  display: inline-flex;
+  padding: 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  grid-row: 3 / span 1;
+  grid-column: 2 / span 1;
+  justify-self: stretch;
+  border-radius: 8px;
+  background: #005c39;
+  height: 48px;
+
+  color: var(--Colors-Liferay-Neutral-Light-White, #fff);
+  text-align: center;
+  font-family: "Unimed Sans";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px; /* 120% */
+
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: none;
+    color: #fff;
+    background: #007a4a;
+  }
+
+  &:focus,
+  &:focus-visible,
+  :focus-within {
+    outline: 3px solid #005c39;
+    outline-offset: 2px;
+  }
+
+  &[data-variant="secondary"] {
+    border-radius: 8px;
+    border: 1px solid #005c39;
+    background: #fff;
+
+    //typography
+    color: #005c39;
+    text-align: center;
+    font-family: "Unimed Sans";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    //end typography
+
+    &:hover {
+      background: #e2f3ec;
+    }
+
+    &:disabled {
+      border: var(--Border-border-hairline, 1px) solid
+        var(--Colors-Liferay-Neutral-Dark-Dark-L2, #6f6f6f);
+      background: #fff;
+      color: #6f6f6f;
+    }
+  }
+
+  &[data-variant="tertiary"] {
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0);
+    border: none;
+
+    //typography
+    color: #005c39;
+    text-align: center;
+    font-family: "Unimed Sans";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; /* 133.333% */
+    //end typography
+
+    &:hover {
+      color: #007a4a;
+    }
+
+    &:disabled {
+      color: #6f6f6f;
+    }
+  }
+
+  &[data-size="large"] {
+    height: 56px;
+    padding: 8px 16px;
+    font-size: 20px;
+  }
+
+  &[data-size="small"] {
+    height: 40px;
+    padding: 8px;
+    font-size: 16px;
+  }
+}

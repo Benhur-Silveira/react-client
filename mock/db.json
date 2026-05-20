@@ -1,0 +1,100 @@
+{
+  "contratos": [
+    {
+      "id": 1,
+      "grupoContrato": "Grupo de contrato - 1",
+      "numeroContrato": 236,
+      "nomeContrato": "Nome do contrato 1",
+      "situacao": "Ativo",
+      "isFavorito": true
+    },
+    {
+      "id": 2,
+      "grupoContrato": "Grupo de contrato - 2",
+      "numeroContrato": 472,
+      "nomeContrato": "Nome do contrato 2",
+      "situacao": "Inativo",
+      "isFavorito": false
+    },
+    {
+      "id": 3,
+      "grupoContrato": "Grupo de contrato - 3",
+      "numeroContrato": 708,
+      "nomeContrato": "Nome do contrato 3",
+      "situacao": "Ativo",
+      "isFavorito": true
+    },
+    {
+      "id": 4,
+      "grupoContrato": "Grupo de contrato - 4",
+      "numeroContrato": 944,
+      "nomeContrato": "Nome do contrato 4",
+      "situacao": "Inativo",
+      "isFavorito": false
+    },
+    {
+      "id": 5,
+      "grupoContrato": "Grupo de contrato - 5",
+      "numeroContrato": 1180,
+      "nomeContrato": "Nome do contrato 5",
+      "situacao": "Ativo",
+      "isFavorito": true
+    },
+    {
+      "id": 6,
+      "grupoContrato": "Grupo de contrato - 6",
+      "numeroContrato": 1416,
+      "nomeContrato": "Nome do contrato 6",
+      "situacao": "Inativo",
+      "isFavorito": false
+    },
+    {
+      "id": 7,
+      "grupoContrato": "Grupo de contrato - 7",
+      "numeroContrato": 1652,
+      "nomeContrato": "Nome do contrato 7",
+      "situacao": "Ativo",
+      "isFavorito": true
+    },
+    {
+      "id": 8,
+      "grupoContrato": "Grupo de contrato - 8",
+      "numeroContrato": 1888,
+      "nomeContrato": "Nome do contrato 8",
+      "situacao": "Inativo",
+      "isFavorito": false
+    },
+    {
+      "id": 9,
+      "grupoContrato": "Grupo de contrato - 9",
+      "numeroContrato": 2124,
+      "nomeContrato": "Nome do contrato 9",
+      "situacao": "Ativo",
+      "isFavorito": true
+    },
+    {
+      "id": 10,
+      "grupoContrato": "Grupo de contrato - 10",
+      "numeroContrato": 2360,
+      "nomeContrato": "Nome do contrato 10",
+      "situacao": "Inativo",
+      "isFavorito": false
+    },
+    {
+      "id": 11,
+      "grupoContrato": "Grupo de contrato - 11",
+      "numeroContrato": 2596,
+      "nomeContrato": "Nome do contrato 11",
+      "situacao": "Ativo",
+      "isFavorito": true
+    },
+    {
+      "id": 12,
+      "grupoContrato": "Grupo de contrato - 12",
+      "numeroContrato": 2832,
+      "nomeContrato": "Nome do contrato 12",
+      "situacao": "Inativo",
+      "isFavorito": false
+    }
+  ]
+}

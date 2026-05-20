@@ -1,0 +1,319 @@
+@use "sass:color";
+
+// ── Un Modal ──────────────────────────────────────────────────────────────────
+
+$font-sans: "Inter", system-ui, sans-serif;
+$font-display: "DM Serif Display", Georgia, serif;
+
+$green: #005c39;
+$text: #26282b;
+$text-muted: #6b7280;
+$border: #e5e7eb;
+$bg: #ffffff;
+$bg-surface: #f9fafb;
+$danger: #c0392b;
+$danger-hover: color.adjust(#c0392b, $lightness: -8%);
+
+$radius-modal: 12px;
+$duration-in: 220ms;
+$duration-out: 180ms;
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+
+// ── Focus ring ────────────────────────────────────────────────────────────────
+%focus-ring {
+  &:focus-visible {
+    outline: 2.5px solid $green;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+// ── Overlay ───────────────────────────────────────────────────────────────────
+.un-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+
+  &[data-state="open"] {
+    animation: un-mo-in $duration-in ease forwards;
+  }
+  &[data-state="closing"] {
+    animation: un-mo-out $duration-out ease forwards;
+  }
+
+  @keyframes un-mo-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes un-mo-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+// ── Modal panel ───────────────────────────────────────────────────────────────
+.un-modal {
+  position: relative;
+  background: $bg;
+  border-radius: $radius-modal;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+
+  &[data-state="open"] {
+    animation: un-mp-in $duration-in $ease-out forwards;
+  }
+  &[data-state="closing"] {
+    animation: un-mp-out $duration-out $ease-in forwards;
+  }
+
+  @keyframes un-mp-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  @keyframes un-mp-out {
+    from {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.96) translateY(4px);
+    }
+  }
+
+  // Size variants
+  &--sm {
+    max-width: 360px;
+  }
+  &--md {
+    max-width: 480px;
+  }
+  &--lg {
+    max-width: 640px;
+  }
+  &--xl {
+    max-width: 800px;
+  }
+
+  // ── Close button (top-right) ─────────────────────────────────────────────
+  &__close {
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: $text-muted;
+    transition:
+      background 140ms ease,
+      color 140ms ease;
+    z-index: 1;
+
+    &:hover {
+      background: $bg-surface;
+      color: $text;
+    }
+    @extend %focus-ring;
+  }
+
+  // ── Header ──────────────────────────────────────────────────────────────
+  &__header {
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  &__title {
+    margin: 0 2rem 0 0; // room for close button
+
+    color: var(--dark-dark, #282828);
+    font-family: "Unimed Sans";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 130%; /* 26px */
+  }
+
+  &__subtitle {
+    margin: 1rem 0 1.5rem;
+    color: var(--secondary-secondary, #4d4d4d);
+    font-family: "Unimed Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+  }
+
+  // ── Body ────────────────────────────────────────────────────────────────
+  &__body {
+    padding: 0.85rem 1.5rem 1rem;
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    color: $text-muted;
+    line-height: 1.6;
+  }
+
+  // ── Footer ──────────────────────────────────────────────────────────────
+  &__footer {
+    padding: 0 1.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    justify-content: flex-end;
+  }
+
+  &__footer-start {
+    display: flex;
+    gap: 0.65rem;
+    margin-right: auto;
+  }
+
+  &__footer-end {
+    display: flex;
+    gap: 0.65rem;
+    margin-left: auto;
+  }
+
+  // ── Divider (optional) ───────────────────────────────────────────────────
+  &__divider {
+    height: 1px;
+    background: $border;
+    margin: 0 1.5rem;
+  }
+
+  // ── Button ───────────────────────────────────────────────────────────────
+  &__btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 8px;
+    font-family: $font-sans;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease,
+      opacity 150ms ease;
+    @extend %focus-ring;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    // Sizes
+    &--sm {
+      font-size: 0.78rem;
+      padding: 0.4rem 0.9rem;
+    }
+    &--md {
+      font-size: 0.875rem;
+      padding: 0.6rem 1.2rem;
+    }
+    &--lg {
+      font-size: 0.9rem;
+      padding: 0.7rem 1.5rem;
+    }
+    &--full {
+      flex: 1;
+      width: 100%;
+    }
+
+    // Variants
+    &--primary {
+      background: $green;
+      border: 1.5px solid $green;
+      color: #fff;
+      &:hover {
+        background: color.adjust($green, $lightness: -6%);
+        border-color: color.adjust($green, $lightness: -6%);
+      }
+    }
+    &--secondary {
+      background: $text;
+      border: 1.5px solid $text;
+      color: #fff;
+      &:hover {
+        background: color.adjust($text, $lightness: 8%);
+        border-color: color.adjust($text, $lightness: 8%);
+      }
+    }
+    &--cancel {
+      background: $bg;
+      border: 1.5px solid $border;
+      color: $text;
+      &:hover {
+        border-color: $text;
+      }
+    }
+    &--ghost {
+      background: none;
+      border: 1.5px solid transparent;
+      color: $text-muted;
+      &:hover {
+        background: $bg-surface;
+        color: $text;
+      }
+    }
+    &--danger {
+      background: $danger;
+      border: 1.5px solid $danger;
+      color: #fff;
+      &:hover {
+        background: $danger-hover;
+        border-color: $danger-hover;
+      }
+    }
+    &--danger-outline {
+      background: $bg;
+      border: 1.5px solid $danger;
+      color: $danger;
+      &:hover {
+        background: color.adjust($danger, $lightness: 44%);
+      }
+    }
+  }
+}

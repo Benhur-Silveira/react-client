@@ -1,0 +1,113 @@
+$green-primary: #00875a;
+$gray-dark-track: #c1c7d0;
+$gray-light-track: #f4f5f7;
+$gray-thumb: #bebebe;
+$white: #ffffff;
+$text-color: #333333;
+$text-disabled: #888888;
+
+.toggle-container {
+  display: inline-flex;
+  align-items: center;
+  font-family: "Unimed Sans";
+  gap: 12px;
+  user-select: none;
+
+  &.is-disabled {
+    cursor: not-allowed;
+  }
+
+  // Elemento interativo principal do switch
+  .toggle-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    outline: none;
+    display: block;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  // A pista do Switch (Track)
+  .toggle-track {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    background-color: $gray-dark-track;
+    border-radius: 14px;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    padding: 0 3px;
+    box-sizing: border-box;
+  }
+
+  // O pino do Switch (Thumb)
+  .toggle-thumb {
+    width: 22px;
+    height: 22px;
+    background-color: $white;
+    border-radius: 50%;
+    transition:
+      transform 0.2s ease,
+      border 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    display: block;
+    box-sizing: border-box;
+  }
+
+  .toggle-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-color;
+    cursor: pointer;
+  }
+
+  /* --- MAPEAMENTO DOS ESTADOS DE ACESSIBILIDADE VIA ARIA --- */
+
+  // 1. Estado False (Padrão) -> Mapeado acima.
+
+  // 2. Estado False com Focus (:focus-visible aplica o anel verde apenas para usuários de teclado)
+  .toggle-button:focus-visible .toggle-track .toggle-thumb {
+    border: 3px solid $green-primary;
+    width: 22px;
+    height: 22px;
+  }
+
+  // 3. Estado True (aria-checked="true")
+  .toggle-button[aria-checked="true"] {
+    .toggle-track {
+      background-color: $green-primary;
+    }
+    .toggle-thumb {
+      transform: translateX(24px);
+      border: none;
+    }
+  }
+
+  // 4. Estado Disabled + False (aria-disabled="true" ou :disabled)
+  .toggle-button:disabled {
+    .toggle-track {
+      background-color: $gray-light-track;
+      border: 1px solid #e2e2e2;
+    }
+    .toggle-thumb {
+      background-color: $gray-thumb;
+      box-shadow: none;
+    }
+
+    ~ .toggle-label {
+      color: $text-disabled;
+      cursor: not-allowed;
+    }
+  }
+
+  // 5. Estado Disabled + True (aria-checked="true" e :disabled)
+  .toggle-button:disabled[aria-checked="true"] .toggle-track {
+    background-color: #e2e2e2;
+    border: none;
+  }
+}

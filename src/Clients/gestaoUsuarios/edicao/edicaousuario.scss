@@ -1,0 +1,36 @@
+.edicao-usuario-container {
+  h1 {
+    color: #282828;
+    font-family: "Unimed Slab";
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+  .email-info {
+    color: #333;
+    font-family: "Unimed Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 150% */
+  }
+
+  .info-label {
+    color: var(--secondary-secondary, #4d4d4d);
+    font-family: "Unimed Sans";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%; /* 21px */
+    margin-bottom: 4px;
+  }
+  .info-value {
+    color: #333;
+    font-family: "Unimed Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; /* 150% */
+  }
+}

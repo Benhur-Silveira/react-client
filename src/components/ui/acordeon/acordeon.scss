@@ -1,0 +1,39 @@
+.un-acordeon {
+  .acordeon-summary {
+    border: none;
+    background: transparent;
+    text-align: left;
+    padding: 16px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid #d9dbde;
+    overflow: hidden;
+
+    &:focus-visible {
+      outline: 2px solid #00995d;
+
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    .icon-arrow {
+      transition: transform 0.3s ease;
+    }
+
+    &.is-open,
+    .icon-arrow.is-open {
+      transform: rotate(180deg);
+    }
+  }
+
+  .acordeon-content {
+    overflow: hidden;
+    transition:
+      height 0.35s ease,
+      opacity 0.25s ease;
+    will-change: height, opacity;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,118 @@
+.c-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 0;
+  gap: 16px;
+
+  // ── Lado esquerdo ────────────────────────────────────────────
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  // Seletor de itens por página
+  &__page-size {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__page-size-label {
+    display: flex;
+    align-items: center;
+  }
+
+  &__select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #282828;
+    cursor: pointer;
+    padding-right: 20px;
+    line-height: normal;
+
+    // Chevron via background-image
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23282828' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0 center;
+
+    &:focus-visible {
+      outline: 2px solid #00985c;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  // Texto "Exibindo X a Y de Z itens"
+  &__info {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: #4d4d4d;
+    white-space: nowrap;
+  }
+
+  // ── Lado direito: controles ───────────────────────────────────
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  // Botão base
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #26282b;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+    line-height: 1;
+
+    &:hover:not(:disabled):not(.c-pagination__btn--active) {
+      background: #e8f5ef;
+      color: #00633d;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #00985c;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    // Página ativa
+    &--active {
+      background: #d6ede3;
+      color: #00633d;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    // Setas de navegação
+    &--nav {
+      color: #4d4d4d;
+    }
+  }
+}

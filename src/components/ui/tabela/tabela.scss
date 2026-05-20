@@ -1,0 +1,85 @@
+.un-tabela {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 1px solid var(--Colors-Neutral-Light-Light, #d9dbde);
+  background: #fff;
+
+  .un-container-selection-actions {
+    background: #e2f4ed;
+    max-height: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.3s ease-in-out,
+      visibility 0.3s ease-in-out;
+
+    &[data-show="true"] {
+      max-height: 70px;
+      display: block;
+      border-color: #99d6bf;
+      border-width: 1px 0;
+      border-style: solid;
+    }
+  }
+
+  .un-tabela-filtros {
+    padding: 12px 24px;
+    background: var(--light-light, #f4f4f4);
+    border-top: 1px solid var(--Colors-Neutral-Light-Light, #d9dbde);
+    border-bottom: 1px solid var(--Colors-Neutral-Light-Light, #d9dbde);
+  }
+
+  table {
+    display: block;
+    flex-direction: column;
+    overflow-x: auto;
+
+    thead {
+      tr {
+        border: 1px solid var(--Colors-Neutral-Light-Light, #d9dbde);
+        border-left: none;
+        border-right: none;
+        th {
+          padding: 24px;
+          color: #000;
+          font-family: "Unimed Sans";
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 100%;
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        border: 1px solid #d9dbde;
+        border-left: none;
+        border-right: none;
+        th,
+        td {
+          color: #26282b;
+          font-family: "Unimed Sans";
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 150%;
+          padding: 24px;
+        }
+      }
+    }
+
+    .td-checkbox {
+      padding: 0;
+      padding-left: 24px;
+      .field-check {
+        width: 20px;
+        justify-content: end;
+        justify-self: end;
+        justify-items: end;
+        align-items: end;
+        align-self: end;
+      }
+    }
+  }
+}

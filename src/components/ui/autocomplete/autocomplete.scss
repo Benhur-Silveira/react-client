@@ -1,0 +1,189 @@
+.un-autocomplete {
+  position: relative;
+
+  label {
+    color: var(--dark-dark, #282828);
+    font-family: "Unimed Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+    width: max-content;
+    cursor: pointer;
+  }
+  .un-autocomplete-trigger {
+    display: flex;
+    align-items: center;
+    border-radius: 0.5rem;
+    border: 1px solid #6c6c6c;
+    background: #fff;
+    padding: 0 12px;
+
+    .icon-left {
+      color: #6c6c6c;
+      text-align: center;
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 24px; /* 100% */
+      pointer-events: none;
+      user-select: none;
+    }
+
+    &:hover {
+      border: 1px solid #007a4a;
+      box-shadow: 0 0 0 1px #007a4a;
+
+      .arrow-icon {
+        color: #007a4a;
+      }
+    }
+
+    &:has(input:focus) {
+      border: 1px solid #007a4a;
+      box-shadow: 0 0 0 1px #007a4a;
+      outline: 3px solid #007a4a;
+      outline-offset: 2px;
+
+      .arrow-icon {
+        color: #007a4a;
+        transition: transform 0.2s ease-in-out;
+      }
+    }
+
+    &[data-open="true"] {
+      .arrow-icon {
+        transform: rotate(180deg);
+      }
+    }
+
+    &[data-error="true"] {
+      border: 1px solid #c31212;
+      background: #fff;
+
+      &:hover {
+        border: 1px solid #9e1313;
+        background: var(--light-white, #fff);
+        box-shadow: 0 0 0 1px #9e1313;
+      }
+
+      &:has(input:focus) {
+        box-shadow: 0 0 0 1px #c31212;
+        outline: 3px solid #c31212;
+        outline-offset: 2px;
+      }
+    }
+
+    input {
+      flex: 1;
+      padding: 12px 4px;
+      height: 100%;
+      border: none;
+      outline: none;
+      background-color: transparent;
+      color: var(--dark-dark-d-1, #151515);
+      font-family: "Unimed Sans";
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 24px;
+      &::placeholder {
+        color: #6c6c6c;
+        font-family: "Unimed Sans";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+      }
+
+      &:read-only {
+        cursor: pointer;
+      }
+    }
+
+    .arrow-icon {
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+
+  .un-autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    margin-top: 8px;
+    max-height: calc(5 * 45px);
+    overflow-y: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    scrollbar-width: thin;
+
+    &[data-bottom="true"] {
+      top: var(--distante-bottom);
+    }
+
+    .un-autocomplete-list-item {
+      color: #333;
+      font-family: "Unimed Sans";
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 21px; /* 150% */
+      padding: 12px 16px;
+      cursor: pointer;
+
+      &[data-selected="true"] {
+        background: var(--light-light, #f4f4f4);
+      }
+
+      &:hover {
+        background: var(--light-light, #f4f4f4);
+      }
+    }
+  }
+
+  .un-autocomplete-error {
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #d62828;
+    .material-symbols-outlined {
+      color: #c31212;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 18px;
+    }
+    .error-text {
+      color: #c31212;
+      font-family: "Unimed Sans";
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 18px; /* 128.571% */
+    }
+  }
+
+  .un-autocomplete-helptext {
+    margin-top: 0.25rem;
+    color: var(--Colors-Liferay-Neutral-Dark-Dark, #393939);
+    font-family: "Unimed Sans";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18px;
+    width: max-content;
+  }
+}

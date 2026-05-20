@@ -1,0 +1,18 @@
+.alert-gestao-usuarios {
+  display: flex;
+  padding: 16px;
+  align-items: flex-start;
+  gap: 4px;
+  align-self: stretch;
+  border-radius: 8px;
+  border: 1px solid var(--Colors-Feedback-Warning-Warning, #e09114);
+  background: var(--Colors-Feedback-Warning-Warning-L2, #fff9e8);
+  color: #26282b;
+  p {
+    font-family: "Unimed Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 125% */
+  }
+}
